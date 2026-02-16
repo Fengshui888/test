@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Reward Mahjong Ways</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="glass-container">
+        <div class="form-header">
+            <img src="https://img.icons8.com/color/96/mahjong.png" alt="Logo">
+            <h1>MAHJONG <span class="gold-text">WAYS</span></h1>
+            <p>Claim Hadiah Scatter & Event Menarik</p>
+        </div>
+
+        <div style="text-align: right; margin-bottom: 10px;">
+            <a href="javascript:void(0)" onclick="tampilTutorial()" style="color: #d4af37; font-size: 13px; text-decoration: underline;">Cara Mengisi Form?</a>
+        </div>
+
+        <form id="claimForm">
+            <div class="input-group">
+                <label>User ID</label>
+                <input type="text" id="userid" placeholder="Contoh: AdminGacor88" required>
+            </div>
+
+            <div class="input-group">
+                <label>Nama Situs</label>
+                <input type="text" id="nama_Situs" placeholder="Nama Situs" required>
+            </div>
+
+            <div class="input-group">
+                <label>Kode Transaksi</label>
+                <input type="text" id="trx_code" placeholder="Contoh: 2009992817215428" required>
+            </div>
+
+            <div class="input-group">
+                <label>Jumlah Scatter</label>
+                <select id="scatter_count" required>
+                    <option value="" disabled selected>Pilih Jumlah Scatter</option>
+                    <option value="Scatter 3">Scatter 3</option>
+                    <option value="Scatter 4">Scatter 4</option>
+                    <option value="Scatter 5">Scatter 5</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Jumlah Bettingan</label>
+                <input type="number" id="bet_amount" min="1600" placeholder="Masukan Jumlah Bet" required>
+            </div>
+
+            <button type="submit" id="btnKirim">KIRIM KLAIM SEKARANG</button>
+        </form>
+
+        <div class="footer">
+            <p>&copy; 2026 Bonus Mahjong Ways. All Rights Reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('claimForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btnKirim');
+            const originalText = btn.innerText;
+            
+            btn.innerText = "MENGHUBUNGKAN ADMIN...";
+            btn.disabled = true;
+
+            try {
+                // 1. Ambil data admin dari Cloudflare KV melalui API kita
+                const res = await fetch('/api');
+                const admins = await res.json();
+
+                // 2. Baca Referral (?ref=namaadmin)
+                const urlParams = new URLSearchParams(window.location.search);
+                const ref = urlParams.get('ref');
+
+                // 3. Cari admin yang cocok, jika tidak ada pakai nomor pusat (Ganti nomor ini jika perlu)
+                const target = admins.find(a => a.username === ref) || { whatsapp: '6282264620231' };
+
+                // 4. Susun Data (Tanpa Bukti Screenshot)
+                const data = {
+                    id: document.getElementById('userid').value,
+                    situs: document.getElementById('nama_Situs').value,
+                    trx: document.getElementById('trx_code').value,
+                    scatter: document.getElementById('scatter_count').value,
+                    bet: document.getElementById('bet_amount').value
+                };
+
+                // 5. Susun Pesan WA (Tanpa baris Link Bukti)
+                const pesan = `🎰 *KLAIM EVENT MAHJONG WAYS* 🎰\n\n` +
+                              `👤 *User ID:* ${data.id}\n` +
+                              `🌐 *Nama Situs:* ${data.situs}\n` +
+                              `🎟️ *Kode TRX:* ${data.trx}\n` +
+                              `💎 *Scatter:* ${data.scatter}\n` +
+                              `💰 *Bettingan:* Rp ${new Intl.NumberFormat('id-ID').format(data.bet)}`;
+
+                // 6. Eksekusi Pindah ke WhatsApp
+                window.location.href = `https://wa.me/${target.whatsapp}?text=${encodeURIComponent(pesan)}`;
+
+            } catch (err) {
+                alert("Gagal memuat data admin. Pastikan koneksi internet stabil.");
+                btn.innerText = originalText;
+                btn.disabled = false;
+            }
+        });
+
+        function tampilTutorial() {
+            alert("CARA PENGISIAN FORM:\n\n1. Masukkan User ID anda.\n2. Masukkan Nama Situs.\n3. Masukkan Kode TRX.\n4. Pilih Jumlah Scatter.\n5. Masukkan Jumlah Bet.\n6. Klik Kirim Klaim.");
+        }
+    </script>
+</body>
+</html>
